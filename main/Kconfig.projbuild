@@ -1,0 +1,7 @@
+menu "Debug Configuration"
+    config ENABLE_DEBUG_PINS
+        bool "Enable Hardware Debug Pins"
+        default n
+        help
+            Enables toggling of GPIOs for logic analyzer debugging.
+endmenu

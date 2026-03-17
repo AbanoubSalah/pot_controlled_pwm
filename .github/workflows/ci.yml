@@ -1,0 +1,37 @@
+name: ESP-IDF Build & Test
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: espressif/idf:release-v5.5
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+        with:
+          submodules: 'recursive'
+
+      - name: Install dependencies
+        run: |
+          apt-get update && apt-get install -y cmake ninja-build
+          . $IDF_PATH/export.sh
+
+      - name: Build Main Project
+        run: |
+          . $IDF_PATH/export.sh
+          idf.py build
+
+      - name: Build and Run Unit Tests (Host/Simulation)
+        run: |
+          . $IDF_PATH/export.sh
+          cd test_app
+          # Note: We build the test_app to check for compilation errors.
+          # Full hardware-in-the-loop tests require a physical runner,
+          # but building here ensures code integrity.
+          idf.py build

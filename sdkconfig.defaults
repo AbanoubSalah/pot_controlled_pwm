@@ -1,0 +1,33 @@
+# --- CPU & Performance ---
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+CONFIG_ESP32S3_DATA_CACHE_64KB=y
+CONFIG_ESP32S3_INSTRUCTION_CACHE_32KB=y
+CONFIG_FREERTOS_HZ=1000
+# Optimize for Math (FPU)
+# CONFIG_COMPILER_OPTIMIZATION_PERF=y
+
+# --- Flash Configuration ---
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHMODE_DIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+# Link to your custom partitions.csv
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_PARTITION_TABLE_FILENAME="partitions.csv"
+
+# --- FreeRTOS & Threading ---
+# Enable Core 1 pinning for our Processing Task
+CONFIG_FREERTOS_UNICORE=n
+CONFIG_FREERTOS_NUMBER_OF_CORES=2
+# Stack overflow protection (Essential for TDD/Debugging)
+CONFIG_FREERTOS_CHECK_STACKOVERFLOW_CANARY=y
+
+# --- Power Management ---
+# Disable DFS to ensure ADC sampling remains deterministic
+CONFIG_PM_ENABLE=n
+
+# --- Logging & Debugging ---
+# Set to Info for production, Debug for development
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+CONFIG_LOG_COLORS=y
+CONFIG_ENABLE_DEBUG_PINS=y

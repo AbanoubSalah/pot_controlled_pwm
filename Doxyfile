@@ -1,0 +1,26 @@
+# Project Metadata
+PROJECT_NAME           = "Pot Controlled PWM"
+PROJECT_NUMBER         = 1.0.0
+OUTPUT_DIRECTORY       = docs
+CREATE_SUBDIRECTORIES  = NO
+
+# Input Settings
+INPUT                  = main components README.md
+RECURSIVE              = YES
+EXCLUDE                = build managed_components
+
+# C-Specific Optimizations
+OPTIMIZE_OUTPUT_FOR_C  = YES
+EXTRACT_ALL            = YES
+EXTRACT_STATIC         = YES
+TYPEDEF_HIDES_STRUCT   = YES
+
+# Visuals and Graphs (Requires 'graphviz' installed on your OS)
+HAVE_DOT               = YES
+CALL_GRAPH             = YES
+CALLER_GRAPH           = YES
+DOT_IMAGE_FORMAT       = svg
+INTERACTIVE_SVG        = YES
+
+# Markdown Support
+USE_MDRIP              = YES
